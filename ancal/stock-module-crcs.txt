@@ -43,7 +43,6 @@
 0x0390d2e6 mdiobus_get_phy
 0x03a20a41 topology_clear_scale_freq_source
 0x03b21b81 __tracepoint_android_vh_binder_set_priority
-0x03dcebd1 gsi_map_virtual_ch_to_per_ep
 0x03eafb28 cpufreq_driver_resolve_freq
 0x040b5d0e drm_add_edid_modes
 0x042a3708 freezing_slow_path
@@ -85,7 +84,6 @@
 0x075aa1e4 bus_register
 0x0763dcdc rpmsg_trysend
 0x079a7e01 ptp_clock_register
-0x07a457ff ib_notifier_register
 0x07c51953 input_mt_report_slot_state
 0x07ceeac9 panic_notifier_list
 0x08070288 param_ops_bool
@@ -307,7 +305,6 @@
 0x1ba4614b drm_kms_helper_poll_enable
 0x1bd064ad scsi_autopm_put_device
 0x1bef8bcb i2c_smbus_read_word_data
-0x1c0e4cc2 sec_input_check_cover_type
 0x1c16e986 css_next_descendant_pre
 0x1c2d7968 kthread_flush_work
 0x1c3dc224 dev_pm_opp_adjust_voltage
@@ -569,7 +566,6 @@
 0x304dd2d6 param_ops_string
 0x30516c87 devm_ioremap_resource
 0x30757ffc genphy_read_mmd_unsupported
-0x307ec99b gh_dbl_tx_unregister
 0x3095dd01 regulator_set_voltage
 0x3096b65a drm_gem_create_mmap_offset
 0x30c19b90 sysfs_remove_groups
@@ -744,7 +740,6 @@
 0x3d9ee9f0 clear_page
 0x3dcb88a0 irq_set_handler_data
 0x3de09123 cpumask_next
-0x3dea2f73 cpufreq_walt_reset_adaptive_freq
 0x3df3a943 set_cpus_allowed_ptr
 0x3dff1f08 i2c_transfer
 0x3e3bad0a __tasklet_hi_schedule
@@ -1026,7 +1021,6 @@
 0x5336f219 phy_ethtool_nway_reset
 0x533f4833 netif_carrier_off
 0x5344c6e4 gpiod_to_irq
-0x5344c9ef cnss_pci_force_wake_request_sync
 0x535e9b9f ethtool_op_get_link
 0x536af28a kthread_park
 0x536e1fa7 alarm_cancel
@@ -1943,7 +1937,6 @@
 0x9b70c6ff tracepoint_probe_register_prio
 0x9b789cf1 __hwspin_lock_timeout
 0x9b7ed4e8 __devm_regmap_init_i2c
-0x9b83f1a5 qcom_icc_rpmh_configure_qos
 0x9b8a8100 v4l2_event_unsubscribe
 0x9b8b512f of_thermal_is_trip_valid
 0x9b95c885 drm_mode_match
@@ -2262,7 +2255,6 @@
 0xb42d01ff irq_chip_set_parent_state
 0xb43f9365 ktime_get
 0xb4529bfd device_release_driver
-0xb4607c13 ipa_qdss_disconn_pipes
 0xb464157f trace_event_buffer_reserve
 0xb46db593 pcie_capability_read_word
 0xb46edc7c __tracepoint_android_rvh_audio_usb_offload_disconnect
@@ -2272,7 +2264,6 @@
 0xb4d0f15c drm_get_edid
 0xb4d35af2 dev_get_by_index
 0xb4e9e738 _trace_android_vh_record_pcpu_rwsem_starttime
-0xb5006d01 gh_rm_mem_notify
 0xb54fe109 del_gendisk
 0xb56b0ab9 mmc_gpio_set_cd_wake
 0xb58aeaab kernel_cpustat
@@ -2513,7 +2504,6 @@
 0xc60d0620 __num_online_cpus
 0xc6132051 pci_load_and_free_saved_state
 0xc617f82c unregister_oom_notifier
-0xc61f10c6 sec_qc_dbg_part_get_size
 0xc63c3646 snd_soc_jack_report
 0xc65f49af uart_write_wakeup
 0xc6617388 iommu_device_unregister
@@ -2850,7 +2840,6 @@
 0xe35b7631 usbnet_suspend
 0xe397caf5 seq_buf_printf
 0xe39a5a17 pci_msi_create_irq_domain
-0xe3aa8406 __tracepoint_send_relinquish_msg
 0xe3ec2f2b alloc_chrdev_region
 0xe3ff2c41 get_random_u64
 0xe43e2cff __cpufreq_driver_target
@@ -3099,7 +3088,6 @@
 0xf7bde646 config_item_put
 0xf7c6525f devm_regulator_bulk_get
 0xf7d31de9 kstrtoul_from_user
-0xf7ea698b ib_notifier_unregister
 0xf7ed1da5 geni_se_clk_freq_match
 0xf7f3c3bd spmi_controller_add
 0xf8288424 proto_unregister

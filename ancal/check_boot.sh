@@ -3,6 +3,8 @@
 # First-stage init stops the boot when a vendor_boot module is rejected.
 # stock-module-crcs.txt: symbols that all vendor_boot, vendor_dlkm and system_dlkm
 # modules of S918NKSS6DYG8 import from the kernel; regenerate it after a firmware update.
+# ib_notifier_(un)register is left out: 2.3.0-r4 did not export it either, and input_booster_lkm
+# (vendor_dlkm, not needed to boot) does not load on it.
 # usage: check_boot.sh <vmlinux.symvers> <kernel config> <Image>
 set -euo pipefail
 symvers=$1 config=$2 image=$3 here=$(dirname "$0") bad=0
