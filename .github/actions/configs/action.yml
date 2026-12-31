@@ -67,7 +67,7 @@ runs:
       "$COMMON/scripts/config" --file "$target_config" --disable CONFIG_FIVE
       "$COMMON/scripts/config" --file "$target_config" --disable CONFIG_KDP
       "$COMMON/scripts/config" --file "$target_config" --disable CONFIG_KDP_NS
-      "$COMMON/scripts/config" --file "$target_config" --disable CONFIG_KNOX_NCM
+      # CONFIG_KNOX_NCM stays on, as in the stock S918 kernel
       else
        echo "WARNING: Config file not found: $target_config"
       fi

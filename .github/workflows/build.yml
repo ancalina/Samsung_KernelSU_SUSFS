@@ -173,6 +173,9 @@ jobs:
 #        if: ${{ env.KERNEL_VER == '6.6' }}
 #        uses: ./.github/actions/6.6-fix
 
+      - name: Add Ancal splash warning blanking
+        uses: ./.github/actions/ancal-splash
+
       - name: Set Kernel Configuration Variables
         if: inputs.ksun == 'true'
         uses: ./.github/actions/configs
@@ -207,6 +210,13 @@ jobs:
           
       - name: Prepare AnyKernel3
         uses: ./.github/actions/ak3zip-prep
+
+      - name: Check that the stock modules can load on this kernel
+        run: |
+          symvers=$(find -L "$CONFIG/kernel_platform/bazel-bin/common" -name vmlinux.symvers -print -quit)
+          [ -n "$symvers" ] || { echo "vmlinux.symvers not found"; exit 1; }
+          "$COMMON/scripts/extract-ikconfig" AnyKernel3/Image > ikconfig.txt
+          ancal/check_boot.sh "$symvers" ikconfig.txt AnyKernel3/Image
 
       - name: Upload AnyKernel3 Artifacts
         id: upload_ak3

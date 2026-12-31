@@ -11,15 +11,19 @@ runs:
    - name: clone susfs
      shell: bash
      run: |
-      SUSFS_BRANCH="gki-$ANDROID_VER-$KERNEL_VER"
-       git clone --depth 1 -b "$SUSFS_BRANCH" --single-branch https://gitlab.com/simonpunk/susfs4ksu.git
-
       git config --global user.name "github-actions[bot]"
       git config --global user.email "41898282+github-actions[bot]@://github.com"
-      
+
+      # Pinned to the SUSFS v2.4.0 state used by upstream 2.4.0-r2, plus pershoot's
+      # three fs/susfs commits it cherry-picked. Those are kept in ancal/susfs because
+      # his branch is rebased often. Shallow fetch with retries, because full GitLab
+      # clones can hang while GitLab is under load.
+      fetch() { for i in 1 2 3 4 5; do timeout 300 git fetch --depth "$1" "$2" "$3" && return; echo "fetch retry $i"; sleep 60; done; return 1; }
+      git init -q susfs4ksu
       cd susfs4ksu
-      git fetch https://gitlab.com/pershoot/susfs4ksu.git gki-android14-6.1-dev
-      git log ..FETCH_HEAD --oneline -n 2 | awk '{print $1}' | tac | xargs git cherry-pick
+      fetch 1 https://gitlab.com/simonpunk/susfs4ksu.git 5ce1171a03e2a165515e119222ad8f22f6d3046b
+      git checkout -q FETCH_HEAD
+      git am "$GITHUB_WORKSPACE"/ancal/susfs/*.patch
       
       #cd susfs4ksu
       #if [[ "$ANDROID_VER-$KERNEL_VER" == "android12-5.10" ]]; then
@@ -107,7 +111,7 @@ runs:
      run: |
       cd "$COMMON"
       # Apply SUSFS core patch
-      patch -p1 < 50_add_susfs_in_gki-$ANDROID_VER-$KERNEL_VER.patch || true
+      patch -p1 < 50_add_susfs_in_gki-$ANDROID_VER-$KERNEL_VER.patch
       rm -rf 50_add_susfs_in_gki-$ANDROID_VER-$KERNEL_VER.patch
 
       shopt -s nullglob

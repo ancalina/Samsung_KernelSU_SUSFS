@@ -9,6 +9,9 @@ runs:
      shell: bash
      run: |
       git clone --depth 1 -b $BRANCH --single-branch https://github.com/WildKernels/Samsung_Kernels.git $CONFIG
+      # Pinned to the source used by upstream 2.4.0-r2
+      git -C $CONFIG fetch --depth 1 origin 401ad3fc98e98d27a1f5cd6ef44707225b21e1ca
+      git -C $CONFIG checkout -q 401ad3fc98e98d27a1f5cd6ef44707225b21e1ca
 
    - name: Clone Kernel Source
      if: ${{ contains(env.BRANCH, 'LOS') }}

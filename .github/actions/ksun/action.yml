@@ -21,7 +21,11 @@ runs:
       shell: bash
       run: |
         cd "$COMMON"
-        curl -LSs "https://raw.githubusercontent.com/pershoot/KernelSU-Next/dev-susfs/kernel/setup.sh" | bash -s dev-susfs
+        # Pinned to upstream 2.4.0-r2: code from dev-susfs at 980cce0 (force-pushed
+        # away later, so fetched by hash); version 33760 is counted from dev at b810f4c.
+        curl -LSs "https://raw.githubusercontent.com/pershoot/KernelSU-Next/980cce072b9f62406de0779b30b9632e8e0fcd25/kernel/setup.sh" | bash -s dev-susfs
+        git -C KernelSU-Next fetch origin 980cce072b9f62406de0779b30b9632e8e0fcd25 b810f4c6e78bbde8fba7a5f5d2d9c609634092ab
+        git -C KernelSU-Next checkout -q 980cce072b9f62406de0779b30b9632e8e0fcd25
 
     - name: enable in defconfig
       shell: bash
@@ -44,10 +48,11 @@ runs:
         git fetch origin dev 2>/dev/null || true
         
         # Extract and export KSU version info from dev branch
-        KSU_GIT_VERSION=$(git rev-list --count refs/remotes/origin/dev 2>/dev/null)
-        KSU_GIT_TAG=$(git describe --tags --abbrev=0 refs/remotes/origin/dev 2>/dev/null || echo "")
-        KSU_COMMIT=$(git rev-parse --short refs/remotes/origin/dev 2>/dev/null)
+        KSU_GIT_VERSION=$(git rev-list --count b810f4c6e78bbde8fba7a5f5d2d9c609634092ab 2>/dev/null)
+        KSU_GIT_TAG=$(git describe --tags --abbrev=0 b810f4c6e78bbde8fba7a5f5d2d9c609634092ab 2>/dev/null || echo "")
+        KSU_COMMIT=$(git rev-parse --short b810f4c6e78bbde8fba7a5f5d2d9c609634092ab 2>/dev/null)
         KSU_VERSION=$((30000 + KSU_GIT_VERSION))
+        [ "$KSU_VERSION" = 33760 ] || { echo "Unexpected KSU version $KSU_VERSION"; exit 1; }
 
         cd kernel
         sed -i "s/^KSU_VERSION_FALLBACK := 1$/KSU_VERSION_FALLBACK := ${KSU_VERSION}/" Kbuild
